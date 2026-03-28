@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Trivandrum City Officials — Wards, Representatives & Demographics</title>
+  <meta name="description" content="An interactive map to explore the 100 wards of the Trivandrum Municipal Corporation. View elected councillors, alliance details, and population demographics.">
+  <meta name="keywords" content="Trivandrum, Thiruvananthapuram, Kerala, Municipal Corporation, Wards, Councillors, LDF, UDF, NDA, Demographics, Map">
+  <meta name="author" content="Your Name/Team">
+  <link rel="canonical" href="https://your-domain.com/">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trivandrum City Officials Map">
+  <meta property="og:description" content="Explore the 100 wards of Trivandrum Corporation. Interactive map with councillor info and demographics.">
+  <meta property="og:url" content="https://your-domain.com/">
+  <meta property="og:image" content="https://your-domain.com/og-image.png"> <!-- Add a screenshot later -->
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!-- DESKTOP SIDEBAR                                              -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <aside id="sidebar">
+    <div id="sidebar-resizer" aria-hidden="true"></div>
+
+    <!-- Panel 1: Categories -->
+    <div id="panel-categories" class="panel">
+      <div class="sidebar-header">
+        <h1>Trivandrum</h1>
+        <p>District · Kerala</p>
+        <button id="btn-locate-desktop" class="btn-locate">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+          </svg>
+          Share my location
+        </button>
+      </div>
+      
+      <div class="categories-scroll">
+        <p class="categories-label">Browse by division</p>
+        <nav id="category-nav" aria-label="Division categories"></nav>
+      </div>
+    </div>
+
+    <!-- Panel 2: List -->
+    <div id="panel-list" class="panel">
+      <button id="btn-back-to-cats" class="btn-back">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7" /></svg>
+        All divisions
+      </button>
+      
+      <div class="list-panel-header">
+        <h2 id="list-panel-title"></h2>
+        <p id="list-panel-sub"></p>
+      </div>
+      
+      <div class="search-wrap">
+        <input id="search-desktop" type="search" placeholder="Search…" autocomplete="off">
+      </div>
+      
+      <ul id="list-desktop" class="ward-list" role="listbox"></ul>
+    </div>
+
+    <!-- Panel 3: Detail -->
+    <div id="panel-detail" class="panel">
+      <button id="btn-back-from-detail" class="btn-back">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7" /></svg>
+        <span id="btn-back-label">Back</span>
+      </button>
+      <div id="detail-desktop" class="detail-body"></div>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      <a href="https://github.com/YOUR_USERNAME/YOUR_REPO" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+      <span class="footer-sep">·</span>
+      <span class="footer-credit">Inspired from: <a href="https://cityofficials.bengawalk.com" target="_blank" rel="noopener noreferrer" class="footer-link">BLR City Officials</a></span>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!-- MAP                                                           -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div id="map" role="application" aria-label="Trivandrum district map"></div>
+
+
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!-- MOBILE UI                                                     -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  
+  <!-- Floating Action Buttons -->
+  <div id="fab-group">
+    <button id="btn-locate-mobile" class="fab">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+      </svg>
+      My location
+    </button>
+    <button id="btn-browse" class="fab fab-primary">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+      </svg>
+      Browse
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="drawer" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="drawer-handle-bar" aria-hidden="true"></div>
+
+    <!-- Drawer: Categories -->
+    <div id="drawer-cats" class="drawer-section">
+      <div class="drawer-header">
+        <h2>Trivandrum</h2>
+        <button id="btn-drawer-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <p class="categories-label">Browse by division</p>
+      <nav id="drawer-category-nav" aria-label="Division categories"></nav>
+      
+      <!-- Drawer Footer -->
+      <div class="sidebar-footer">
+        <a href="https://github.com/YOUR_USERNAME/YOUR_REPO" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <span class="footer-sep">·</span>
+        <span class="footer-credit">Inspired from: <a href="https://cityofficials.bengawalk.com" target="_blank" rel="noopener noreferrer" class="footer-link">BLR City Officials</a></span>
+      </div>
+    </div>
+
+    <!-- Drawer: List -->
+    <div id="drawer-list" class="drawer-section" hidden>
+      <div class="drawer-header">
+        <button id="btn-drawer-back-to-cats" class="btn-back-icon" aria-label="Back to divisions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 5l-7 7 7 7" /></svg>
+        </button>
+        <h2 id="drawer-list-title"></h2>
+        <button id="btn-drawer-close-list" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="search-wrap">
+        <input id="search-drawer" type="search" placeholder="Search…" autocomplete="off">
+      </div>
+      <ul id="list-drawer" class="ward-list" role="listbox"></ul>
+    </div>
+
+    <!-- Drawer: Detail -->
+    <div id="drawer-detail" class="drawer-section" hidden>
+      <div class="drawer-header">
+        <button id="btn-drawer-back-from-detail" class="btn-back-icon" aria-label="Back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 5l-7 7 7 7" /></svg>
+        </button>
+        <h2 id="drawer-detail-title"></h2>
+        <button id="btn-drawer-close-detail" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="detail-drawer" class="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
