@@ -642,7 +642,6 @@ async function init() {
     return;
   }
 
-  // ✅ continue app setup
   buildCategoryNav('category-nav');
   buildCategoryNav('drawer-category-nav');
   goTo('categories');
